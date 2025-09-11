@@ -1,18 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Page</title>
-    <link rel="stylesheet" href="/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Oxales Corps</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdfdfd;
+      color: #222;
+    }
+
+    header {
+      background: white;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #eee;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: #000;
+    }
+
+    .hero {
+      height: 70vh;
+      background: linear-gradient(to right, #000000, #333333);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 100px auto;
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      border-left: 4px solid #000;
+      padding-left: 10px;
+    }
+
+    .section p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    footer {
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 80px;
+    }
+  </style>
 </head>
 <body>
-    <h1>About Page</h1>
+  <header>
+    <h1>Oxales Corps</h1>
     <nav>
-        <a href="/">Home</a> | 
-        <a href="/about">About</a> | 
-        <a href="/contact">Contact</a>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/blog">Blog</a>
     </nav>
-    <p>This is the About page. Here you can learn more about our project.</p>
+  </header>
+
+  <section class="hero">
+    <h2>About Oxales Corps</h2>
+    <p>Innovation • Integrity • Impact</p>
+  </section>
+
+  <section class="section">
+    <h3>Who We Are</h3>
+    <p>Oxales Corps is a forward-thinking technology company dedicated to creating impactful digital solutions. From software development to AI research, we combine technical expertise with creativity to deliver products that matter.</p>
+  </section>
+
+  <section class="section">
+    <h3>Our Mission</h3>
+    <p>We aim to simplify technology and make it accessible to everyone. Our mission is to bridge the gap between innovation and real-world application — improving lives, businesses, and communities globally.</p>
+  </section>
+
+  <section class="section">
+    <h3>What We Do</h3>
+    <p>Our team specializes in software engineering, artificial intelligence, cloud solutions, and scalable digital systems. Every product we build is designed with precision, reliability, and elegance.</p>
+  </section>
+
+  <section class="section">
+    <h3>Our Values</h3>
+    <p>At Oxales Corps, we value integrity, collaboration, and growth. We believe in long-term impact over short-term gain, and in building technologies that truly serve people.</p>
+  </section>
+
+  <section class="section">
+    <h3>Future Vision</h3>
+    <p>We envision a future where advanced technologies empower individuals, businesses, and entire communities to achieve more. From AI-driven systems to digital transformation, we’re building tomorrow, today.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Oxales Corps. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
 </body>
 </html>

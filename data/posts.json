@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Delightful as it acceptance an solicitude",
+    "date": "2025-09-10",
+    "excerpt": "A short introduction to our new minimal blog layout — no photos, just content and clean design.",
+    "content": "Full content of the first post. This demonstrates a featured article block on the left column."
+  },
+  {
+    "id": 2,
+    "title": "Learning Express for dynamic pages",
+    "date": "2025-09-11",
+    "excerpt": "How we served JSON and dynamically populated the blog using client-side fetch.",
+    "content": "Full content for post 2. Shows how to build a small dynamic blog with Express and a JSON file."
+  },
+  {
+    "id": 3,
+    "title": "Deploying to Render",
+    "date": "2025-09-11",
+    "excerpt": "Short notes on deployment steps to Render from GitHub.",
+    "content": "Deployment tips and a quick checklist."
+  }
+]

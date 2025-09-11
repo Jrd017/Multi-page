@@ -1,18 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
-    <link rel="stylesheet" href="/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloggy - Home</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdfdfd;
+      color: #222;
+    }
+
+    header {
+      background: white;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #eee;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: #000;
+    }
+
+    .hero {
+      height: 70vh;
+      background: linear-gradient(to right, #000000, #333333);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .hero button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: white;
+      color: black;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .hero button:hover {
+      background: #ddd;
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 100px auto;
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      border-left: 4px solid #000;
+      padding-left: 10px;
+    }
+
+    .section p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    footer {
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 80px;
+    }
+  </style>
 </head>
 <body>
-    <h1>Home Page</h1>
+  <header>
+    <h1>BLOGGY</h1>
     <nav>
-        <a href="/">Home</a> | 
-        <a href="/about">About</a> | 
-        <a href="/contact">Contact</a>
+      <a href="/" class="active">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/blog">Blog</a>
     </nav>
-    <p>Welcome to the home page of our Express app.</p>
+  </header>
+
+  <section class="hero">
+    <p>HOME PAGE</p>
+    <h2>Build and manage your technology blogs without code.</h2>
+    <p>This platform lets you share your knowledge about tech, AI, and innovations in a clean, minimal style.</p>
+    <button>Learn more</button>
+  </section>
+
+  <section class="section">
+    <h3>Why Bloggy?</h3>
+    <p>Bloggy empowers tech enthusiasts to publish blogs quickly, without needing to worry about complicated setups. Write, publish, and share — all in one platform.</p>
+  </section>
+
+  <section class="section">
+    <h3>Technology Focus</h3>
+    <p>Our focus is on technology, artificial intelligence, and innovation. Stay updated with fresh insights and articles from contributors around the world.</p>
+  </section>
+
+  <section class="section">
+    <h3>Simple & Elegant</h3>
+    <p>With a minimal design and elegant interface, Bloggy ensures your readers focus on the content, not distractions.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Bloggy | Made by Jared</p>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
 </body>
 </html>

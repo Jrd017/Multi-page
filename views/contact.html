@@ -1,18 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Page</title>
-    <link rel="stylesheet" href="/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloggy - Contact</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdfdfd;
+      color: #222;
+    }
+
+    header {
+      background: white;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #eee;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: #000;
+    }
+
+    .hero {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 40px 20px;
+      background: #fdfdfd;
+      color: #111;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin: 10px 0 30px;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      margin: 0 auto 40px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
+    }
+
+    form.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      background: #000;
+      color: #fff;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #444;
+    }
+
+    .contact-info {
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: left;
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
+    }
+
+    .contact-info.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+      font-size: 1rem;
+      color: #444;
+    }
+
+    footer {
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 80px;
+    }
+  </style>
 </head>
 <body>
-    <h1>Contact Page</h1>
+  <header>
+    <h1>BLOGGY</h1>
     <nav>
-        <a href="/">Home</a> | 
-        <a href="/about">About</a> | 
-        <a href="/contact">Contact</a>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact" class="active">Contact</a>
+      <a href="/blog">Blog</a>
     </nav>
-    <p>This is the Contact page. Reach out to us for more information.</p>
+  </header>
+
+  <section class="hero">
+    <p>CONTACT PAGE</p>
+    <h2>Get in touch with us</h2>
+
+    <form id="contact-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="number">Contact Number</label>
+      <input type="text" id="number" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" required></textarea>
+
+      <button type="submit">Send</button>
+    </form>
+
+    <div class="contact-info" id="contact-info">
+      <h3>Other Ways to Reach Us</h3>
+      <p><strong>Owner Contact:</strong> +63 912 345 6789</p>
+      <p><strong>Email:</strong> support@oxalescorps.com</p>
+      <p><strong>Social Media:</strong> @oxalescorpsblog</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Bloggy | Made by Jared</p>
+  </footer>
+
+  <script>
+    // Fade-in animation
+    const fadeEls = document.querySelectorAll('form, .contact-info');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Dummy submit handler
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for reaching out! We will contact you soon.');
+    });
+  </script>
 </body>
 </html>

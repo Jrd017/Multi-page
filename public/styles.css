@@ -1,11 +1,180 @@
+/* Reset */
+body, h1, h2, h3, p, ul, li {
+  margin: 0;
+  padding: 0;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    text-align: center;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #222;
+  line-height: 1.6;
 }
-nav {
-    margin-top: 20px;
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  position: sticky;
+  top: 0;
 }
-a {
-    text-decoration: none;
-    margin: 0 10px;
+
+header h1 {
+  font-weight: 900;
+  font-size: 22px;
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: #007BFF;
+}
+
+/* Hero section (home page) */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h2 {
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.hero button {
+  padding: 12px 25px;
+  border: 2px solid #000;
+  background: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero button:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* Blog posts */
+#blog-posts {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.post {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.post h3 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.post p {
+  margin-top: 10px;
+  color: #444;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #f8f8f8;
+  margin-top: 50px;
+  font-size: 14px;
+}
+
+.blog-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.featured-section, .posts-section, .recent-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.post, .featured-post {
+  margin-bottom: 2rem;
+}
+
+.post-title, .featured-post .post-title {
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.post-excerpt {
+  color: #444;
+}
+
+.read-more {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  background: #111;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.read-more.small {
+  font-size: 0.8rem;
+  background: #444;
+}
+
+.blog-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.blog-post {
+  background: white;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: left;
+}
+
+.blog-post h2 {
+  margin: 0 0 0.5rem;
+}
+
+.blog-post small {
+  color: #666;
+}
+
+.blog-post button {
+  margin-top: 1rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  background: #111;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
 }

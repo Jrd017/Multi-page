@@ -1,57 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bloggy - Blog</title>
-  <link rel="stylesheet" href="/styles.css">
-<script src="/scripts/blog.js" defer></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloggy - Blog</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body onload="loadPosts()">
-  <header>
-    <h1>BLOGGY</h1>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/blog" class="active">Blog</a>
-    </nav>
-  </header>
+<body>
+    <header>
+        <h1>BLOGGY</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/blog" class="active">Blog</a>
+        </nav>
+    </header>
 
-  <section class="hero">
-    <h2>Latest Posts</h2>
-    <div id="blog-container">
-      <p>Loading posts...</p>
+    <div class="blog-container">
+        <div class="blog-header">
+            <h1>Our Blog</h1>
+            <p>Discover insights, tutorials, and the latest trends in technology, AI, and web development</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="search" placeholder="🔍 Search articles...">
+        </div>
+
+        <section class="top-articles">
+            <h2 class="section-title">Top Articles</h2>
+            <div class="articles-grid">
+                <div class="featured-article">
+                    <div class="featured-content">
+                        <div class="featured-category">Website Essentials</div>
+                        <h3 class="featured-title">What is a domain name and why it matters</h3>
+                        <p class="featured-excerpt">Understanding the importance of domain names for your online presence and brand identity.</p>
+                    </div>
+                </div>
+                
+                <div class="side-articles">
+                    <div class="article-card">
+                        <div class="article-content">
+                            <div class="article-category">Marketing Insights</div>
+                            <h3 class="article-title">How to create a landing page in 13 steps</h3>
+                            <div class="article-meta">5 min read</div>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <div class="article-content">
+                            <div class="article-category">Blog Like a Pro</div>
+                            <h3 class="article-title">How to start a blog in 10 steps</h3>
+                            <div class="article-meta">8 min read</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="all-posts">
+            <h2 class="section-title">All Posts</h2>
+            <div class="posts-grid" id="all-posts">
+                <!-- Posts will be loaded here -->
+            </div>
+        </section>
     </div>
-  </section>
 
-  <footer>
-    <p>@made by Jared</p>
-  </footer>
+    <footer>
+        <p>© 2025 Bloggy | Made by Jared</p>
+    </footer>
 
-  <script>
-    async function loadPosts() {
-      try {
-        const response = await fetch('/api/posts');
-        const posts = await response.json();
+    <script>
+        async function loadPosts() {
+            try {
+                const response = await fetch('/api/posts');
+                const posts = await response.json();
+                displayPosts(posts);
+                
+                // Search functionality
+                const searchInput = document.getElementById('search');
+                searchInput.addEventListener('input', () => {
+                    const query = searchInput.value.toLowerCase();
+                    const filtered = posts.filter(post => 
+                        post.title.toLowerCase().includes(query) ||
+                        post.author.toLowerCase().includes(query) ||
+                        post.details.toLowerCase().includes(query) ||
+                        (post.category && post.category.toLowerCase().includes(query))
+                    );
+                    displayPosts(filtered);
+                });
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                document.getElementById('all-posts').innerHTML = '<p>Failed to load posts.</p>';
+            }
+        }
 
-        const container = document.getElementById('blog-container');
-        container.innerHTML = '';
+        function displayPosts(posts) {
+            const container = document.getElementById('all-posts');
+            container.innerHTML = '';
+            
+            posts.forEach(post => {
+                const postCard = document.createElement('div');
+                postCard.className = 'post-card';
+                postCard.innerHTML = `
+                    <div class="post-content">
+                        <div class="post-category">${post.category || 'General'}</div>
+                        <h3 class="post-title">${post.title}</h3>
+                        <p class="post-excerpt">${post.details}</p>
+                        <div class="post-meta">
+                            <span>By ${post.author}</span>
+                            <div class="read-time">
+                                <span>📖</span>
+                                <span>${post.readTime || '5 min read'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(postCard);
+            });
+        }
 
-        posts.forEach(post => {
-          const article = document.createElement('article');
-          article.innerHTML = `
-            <h2>${post.title}</h2>
-            <p><strong>Location:</strong> ${post.location}</p>
-            <p>${post.content}</p>
-          `;
-          container.appendChild(article);
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPosts();
+            
+            // Observe all cards for animation
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.post-card, .article-card, .featured-article');
+                cards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(card);
+                });
+            }, 100);
         });
-      } catch (err) {
-        console.error('Error loading posts:', err);
-      }
-    }
-  </script>
+    </script>
 </body>
 </html>
